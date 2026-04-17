@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Calcolatore CCNL — Strategica. Calcolo in tempo reale di stipendio netto e costo aziendale per i principali contratti collettivi italiani." />
+  <title>Calcolatore CCNL — Strategica</title>
+
+  <!-- Favicon (quadratino magenta brand) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230f507b'/%3E%3Crect x='22' y='22' width='6' height='6' fill='%23e6165c'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS compilato (solo classi usate) -->
+  <style id="tw">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-8{margin-bottom:2rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.grid{display:grid}.h-16{height:4rem}.h-2\.5{height:.625rem}.h-5{height:1.25rem}.h-9{height:2.25rem}.min-h-screen{min-height:100vh}.w-2\.5{width:.625rem}.w-5{width:1.25rem}.w-auto{width:auto}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-6xl{max-width:72rem}.max-w-xs{max-width:20rem}.flex-shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-1\.5{row-gap:.375rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.rounded-full{border-radius:9999px}.rounded-sm{border-radius:.125rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-7{padding-top:1.75rem;padding-bottom:1.75rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-6{padding-bottom:1.5rem}.pl-4{padding-left:1rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[1\.02\]{line-height:1.02}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-\[0\.15em\]{letter-spacing:.15em}.tracking-\[0\.18em\]{letter-spacing:.18em}.tracking-\[0\.2em\]{letter-spacing:.2em}.tracking-wider{letter-spacing:.05em}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-70{opacity:.7}.opacity-80{opacity:.8}.opacity-85{opacity:.85}.grayscale{--tw-grayscale:grayscale(100%);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width:640px){.sm\:mb-12{margin-bottom:3rem}.sm\:mb-14{margin-bottom:3.5rem}.sm\:h-20{height:5rem}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:p-6{padding:1.5rem}.sm\:px-10{padding-left:2.5rem;padding-right:2.5rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-12{padding-top:3rem;padding-bottom:3rem}.sm\:py-9{padding-top:2.25rem;padding-bottom:2.25rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width:768px){.md\:h-24{height:6rem}.md\:text-6xl{font-size:3.75rem;line-height:1}.md\:text-\[2\.1rem\]{font-size:2.1rem}}@media (min-width:1024px){.lg\:sticky{position:sticky}.lg\:top-6{top:1.5rem}.lg\:grid-cols-\[400px_1fr\]{grid-template-columns:400px 1fr}}</style>
+
+  <!-- React 18 -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+  <!-- Babel Standalone per compilare JSX nel browser -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    html, body { margin: 0; padding: 0; }
+    body { font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    #root:empty::before {
+      content: "Caricamento...";
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: #8a97a6;
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" data-type="module">
+const { useState, useMemo } = React;
+
+const LOGO_STRATEGICA = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCADxAtADASIAAhEBAxEB/8QAHQABAAIDAQEBAQAAAAAAAAAAAAgJAQYHBQQDAv/EAGMQAAEDAwIDAgUMCQ4IDQUAAAEAAgMEBQYHEQgSIRMxIkFRYXEJFBUXMlZ1gZGVs9IWGDY4QlJygrIZIzM1N1didHaSobTR0yYnNENTlKKxJCVERVRVc4OTo8HU8EZIY8LE/8QAGwEBAAMBAQEBAAAAAAAAAAAAAAMEBQIBBgf/xAA4EQACAgEBBAYKAQIHAQAAAAAAAQIDEQQSITFBBRMVUVLBFCIyM2FxgaGx8JEk0QYlNIKy4fFC/9oADAMBAAIRAxEAPwC1NERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBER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1Ti1jPlw3YIo0WVuMk848+J29FgLKyjSOY65/sWCfyutn6bl00dwXMtc/wBiwT+V1s/TcumjuCGhd/pqf935RlRV4/8AVg4npvTYfQS7XTJHFswaerKRhBf5/Ddys8451KpcUqeG/wBmuIaPU++X/wBk46OLsrdZjScsdNszlYecvPNsXSP9yPCdv4lZ08oQntz5b/m+Rj3xnOGzDn+CF+rGp2nGSaE4hiONUF/o79jDmSU1fU0TY2SOd1qXFweSOZ364One1qmZp7qk3V/hfq8ge9rrgbNVUtwaPwamOFzZPRzdHjzPC7LVWykraaWnnpopYJWGOSN7AQ5pGxBHkIOy4do7wvTaQWjN7JSZS+usWQxSMgpJaPldROc1zA4O5zz+A5rT0G/ID0Vmd9dsMPc08rnx48vqV402Vzyt6ax3cOBoXqbX7kOQfDP/APNCpcLkfDZoJ9r5iFwsfs2b767rfXfbmm7Dl/W2M5duZ2/uN99/GuuKtqZxsulKPBljTwcKoxlxCIirFgIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiALB7isogOfaWWust1/1Gkq6Samjq8jdPTvlYWiaP1pTN52797eZrhuPGD5F0FEQnutd09trkl/CS8giIhAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREBzzWS1Vt1jwwUVJNVmnyi31E3Yxl3ZxNe4ue7buaPGfEuhDuCyiE87XOuNePZz9wiIhAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAf//Z';
+
+// ==============================================================
+// DATI CCNL - VALORI INDICATIVI DI PARTENZA
+// I minimi tabellari e i parametri contributivi qui riportati
+// sono APPROSSIMAZIONI realistiche pensate per il prototipo.
+// Nella versione definitiva andranno sostituiti con i dati
+// ufficiali aggiornati forniti dal consulente del lavoro o da
+// un provider specializzato (es. CNEL, Seac, Teleconsul).
+// ==============================================================
+const CCNL_DB = {
+  commercio_terziario: {
+    nome: 'Commercio e Terziario',
+    ente: 'Confcommercio',
+    mensilita: 14,
+    contribDip: 0.0919,
+    contribAzi: 0.2981,
+    inail: 0.004,
+    livelli: [
+      { id: 'Q', nome: 'Quadro', minimo: 2396.00 },
+      { id: '1', nome: 'I Livello', minimo: 2217.14 },
+      { id: '2', nome: 'II Livello', minimo: 1920.64 },
+      { id: '3', nome: 'III Livello', minimo: 1750.02 },
+      { id: '4', nome: 'IV Livello', minimo: 1615.17 },
+      { id: '5', nome: 'V Livello', minimo: 1500.35 },
+      { id: '6', nome: 'VI Livello', minimo: 1400.00 },
+      { id: '7', nome: 'VII Livello', minimo: 1300.00 },
+    ],
+  },
+  metalmeccanici_industria: {
+    nome: 'Metalmeccanici Industria',
+    ente: 'Federmeccanica / Assistal',
+    mensilita: 13,
+    contribDip: 0.0949,
+    contribAzi: 0.3200,
+    inail: 0.020,
+    livelli: [
+      { id: 'D3', nome: 'D3', minimo: 3195.00 },
+      { id: 'D2', nome: 'D2', minimo: 2810.00 },
+      { id: 'D1', nome: 'D1', minimo: 2520.00 },
+      { id: 'C3', nome: 'C3', minimo: 2295.00 },
+      { id: 'C2', nome: 'C2', minimo: 2100.00 },
+      { id: 'C1', nome: 'C1', minimo: 1970.00 },
+      { id: 'B3', nome: 'B3', minimo: 1860.00 },
+      { id: 'B2', nome: 'B2', minimo: 1760.00 },
+      { id: 'B1', nome: 'B1', minimo: 1660.00 },
+    ],
+  },
+  metalmeccanici_artigianato: {
+    nome: 'Metalmeccanici Artigianato',
+    ente: 'Confartigianato / CNA',
+    mensilita: 13,
+    contribDip: 0.0949,
+    contribAzi: 0.2830,
+    inail: 0.020,
+    livelli: [
+      { id: '5S', nome: '5° Super', minimo: 2180.00 },
+      { id: '5', nome: '5° Livello', minimo: 2030.00 },
+      { id: '4', nome: '4° Livello', minimo: 1890.00 },
+      { id: '3', nome: '3° Livello', minimo: 1770.00 },
+      { id: '2', nome: '2° Livello', minimo: 1650.00 },
+      { id: '1', nome: '1° Livello', minimo: 1540.00 },
+    ],
+  },
+  edilizia_industria: {
+    nome: 'Edilizia Industria',
+    ente: 'ANCE',
+    mensilita: 13,
+    contribDip: 0.0949,
+    contribAzi: 0.3500,
+    inail: 0.085,
+    livelli: [
+      { id: '7', nome: '7° Livello (Quadro)', minimo: 2350.00 },
+      { id: '6', nome: '6° Livello', minimo: 2120.00 },
+      { id: '5', nome: '5° Livello', minimo: 1910.00 },
+      { id: '4', nome: '4° Livello (Op. 4 Liv.)', minimo: 1750.00 },
+      { id: '3', nome: '3° Livello (Op. Specializ.)', minimo: 1630.00 },
+      { id: '2', nome: '2° Livello (Op. Qualif.)', minimo: 1490.00 },
+      { id: '1', nome: '1° Livello (Op. Comune)', minimo: 1350.00 },
+    ],
+  },
+  turismo: {
+    nome: 'Turismo - Pubblici Esercizi',
+    ente: 'Federalberghi / Fipe',
+    mensilita: 14,
+    contribDip: 0.0919,
+    contribAzi: 0.2950,
+    inail: 0.015,
+    livelli: [
+      { id: 'QA', nome: 'Quadro A', minimo: 2620.00 },
+      { id: 'QB', nome: 'Quadro B', minimo: 2340.00 },
+      { id: '1', nome: '1° Livello', minimo: 2100.00 },
+      { id: '2', nome: '2° Livello', minimo: 1870.00 },
+      { id: '3', nome: '3° Livello', minimo: 1710.00 },
+      { id: '4', nome: '4° Livello', minimo: 1580.00 },
+      { id: '5', nome: '5° Livello', minimo: 1450.00 },
+      { id: '6S', nome: '6° S', minimo: 1370.00 },
+      { id: '6', nome: '6° Livello', minimo: 1300.00 },
+    ],
+  },
+  studi_professionali: {
+    nome: 'Studi Professionali',
+    ente: 'Confprofessioni',
+    mensilita: 14,
+    contribDip: 0.0919,
+    contribAzi: 0.2850,
+    inail: 0.004,
+    livelli: [
+      { id: 'Q', nome: 'Quadro', minimo: 2340.00 },
+      { id: '1', nome: '1° Livello', minimo: 2000.00 },
+      { id: '2', nome: '2° Livello', minimo: 1700.00 },
+      { id: '3S', nome: '3° Super', minimo: 1580.00 },
+      { id: '3', nome: '3° Livello', minimo: 1480.00 },
+      { id: '4S', nome: '4° Super', minimo: 1380.00 },
+      { id: '4', nome: '4° Livello', minimo: 1290.00 },
+    ],
+  },
+  pulizie_multiservizi: {
+    nome: 'Pulizie e Multiservizi',
+    ente: 'ANIP / Legacoop',
+    mensilita: 13,
+    contribDip: 0.0919,
+    contribAzi: 0.2970,
+    inail: 0.025,
+    livelli: [
+      { id: '7', nome: '7° Livello', minimo: 2050.00 },
+      { id: '6', nome: '6° Livello', minimo: 1820.00 },
+      { id: '5', nome: '5° Livello', minimo: 1630.00 },
+      { id: '4', nome: '4° Livello', minimo: 1490.00 },
+      { id: '3', nome: '3° Livello', minimo: 1380.00 },
+      { id: '2', nome: '2° Livello', minimo: 1290.00 },
+      { id: '1', nome: '1° Livello', minimo: 1230.00 },
+    ],
+  },
+  trasporti_logistica: {
+    nome: 'Trasporti, Spedizione e Logistica',
+    ente: 'Confetra / Conftrasporto',
+    mensilita: 13,
+    contribDip: 0.0949,
+    contribAzi: 0.3050,
+    inail: 0.035,
+    livelli: [
+      { id: 'Q1', nome: 'Quadro 1', minimo: 2710.00 },
+      { id: 'Q2', nome: 'Quadro 2', minimo: 2480.00 },
+      { id: '1', nome: '1° Livello', minimo: 2250.00 },
+      { id: '2', nome: '2° Livello', minimo: 2050.00 },
+      { id: '3S', nome: '3° Super', minimo: 1900.00 },
+      { id: '3', nome: '3° Livello', minimo: 1780.00 },
+      { id: '4', nome: '4° Livello', minimo: 1680.00 },
+      { id: '5', nome: '5° Livello', minimo: 1570.00 },
+      { id: '6', nome: '6° Livello', minimo: 1470.00 },
+    ],
+  },
+  chimici_industria: {
+    nome: 'Chimici Industria',
+    ente: 'Federchimica / Farmindustria',
+    mensilita: 13,
+    contribDip: 0.0949,
+    contribAzi: 0.3150,
+    inail: 0.018,
+    livelli: [
+      { id: 'A', nome: 'Categoria A', minimo: 2950.00 },
+      { id: 'B', nome: 'Categoria B', minimo: 2650.00 },
+      { id: 'B1', nome: 'Categoria B1', minimo: 2480.00 },
+      { id: 'C', nome: 'Categoria C', minimo: 2310.00 },
+      { id: 'D', nome: 'Categoria D', minimo: 2180.00 },
+      { id: 'D1', nome: 'Categoria D1', minimo: 2070.00 },
+      { id: 'E', nome: 'Categoria E', minimo: 1960.00 },
+      { id: 'E1', nome: 'Categoria E1', minimo: 1860.00 },
+      { id: 'F', nome: 'Categoria F', minimo: 1750.00 },
+    ],
+  },
+  terziario_confesercenti: {
+    nome: 'Terziario - Confesercenti',
+    ente: 'Confesercenti',
+    mensilita: 14,
+    contribDip: 0.0919,
+    contribAzi: 0.2970,
+    inail: 0.004,
+    livelli: [
+      { id: 'Q', nome: 'Quadro', minimo: 2380.00 },
+      { id: '1', nome: '1° Livello', minimo: 2200.00 },
+      { id: '2', nome: '2° Livello', minimo: 1910.00 },
+      { id: '3', nome: '3° Livello', minimo: 1740.00 },
+      { id: '4', nome: '4° Livello', minimo: 1605.00 },
+      { id: '5', nome: '5° Livello', minimo: 1490.00 },
+      { id: '6', nome: '6° Livello', minimo: 1390.00 },
+    ],
+  },
+};
+
+// Addizionali regionali (aliquote base indicative 2024)
+const REGIONI = [
+  { id: 'abruzzo', nome: 'Abruzzo', add: 0.0173 },
+  { id: 'basilicata', nome: 'Basilicata', add: 0.0233 },
+  { id: 'calabria', nome: 'Calabria', add: 0.0203 },
+  { id: 'campania', nome: 'Campania', add: 0.0333 },
+  { id: 'emilia', nome: 'Emilia-Romagna', add: 0.0173 },
+  { id: 'fvg', nome: 'Friuli-Venezia Giulia', add: 0.0123 },
+  { id: 'lazio', nome: 'Lazio', add: 0.0333 },
+  { id: 'liguria', nome: 'Liguria', add: 0.0203 },
+  { id: 'lombardia', nome: 'Lombardia', add: 0.0173 },
+  { id: 'marche', nome: 'Marche', add: 0.0173 },
+  { id: 'molise', nome: 'Molise', add: 0.0333 },
+  { id: 'piemonte', nome: 'Piemonte', add: 0.0233 },
+  { id: 'puglia', nome: 'Puglia', add: 0.0173 },
+  { id: 'sardegna', nome: 'Sardegna', add: 0.0123 },
+  { id: 'sicilia', nome: 'Sicilia', add: 0.0123 },
+  { id: 'toscana', nome: 'Toscana', add: 0.0173 },
+  { id: 'taa', nome: 'Trentino-Alto Adige', add: 0.0123 },
+  { id: 'umbria', nome: 'Umbria', add: 0.0163 },
+  { id: 'vda', nome: "Valle d'Aosta", add: 0.0123 },
+  { id: 'veneto', nome: 'Veneto', add: 0.0123 },
+];
+
+// ==============================================================
+// MOTORE DI CALCOLO
+// ==============================================================
+function calcola({ ccnl, livello, regione, addComunale }) {
+  const lordoMensile = livello.minimo;
+  const mensilita = ccnl.mensilita;
+  const lordoAnnuo = lordoMensile * mensilita;
+
+  // Contributi INPS a carico dipendente
+  const contribDip = lordoAnnuo * ccnl.contribDip;
+  const imponibileIRPEF = lordoAnnuo - contribDip;
+
+  // IRPEF lorda - scaglioni 2024
+  let irpefLorda;
+  if (imponibileIRPEF <= 28000) {
+    irpefLorda = imponibileIRPEF * 0.23;
+  } else if (imponibileIRPEF <= 50000) {
+    irpefLorda = 28000 * 0.23 + (imponibileIRPEF - 28000) * 0.35;
+  } else {
+    irpefLorda = 28000 * 0.23 + 22000 * 0.35 + (imponibileIRPEF - 50000) * 0.43;
+  }
+
+  // Detrazioni da lavoro dipendente 2024
+  let detrazioni;
+  if (imponibileIRPEF <= 15000) {
+    detrazioni = 1955;
+  } else if (imponibileIRPEF <= 28000) {
+    detrazioni = 1910 + 1190 * (28000 - imponibileIRPEF) / 13000;
+  } else if (imponibileIRPEF <= 50000) {
+    detrazioni = 1910 * (50000 - imponibileIRPEF) / 22000;
+  } else {
+    detrazioni = 0;
+  }
+
+  const irpefNetta = Math.max(0, irpefLorda - detrazioni);
+
+  // Trattamento integrativo (ex bonus 100€) - logica semplificata
+  let trattIntegrativo = 0;
+  if (imponibileIRPEF <= 15000 && irpefLorda > detrazioni) {
+    trattIntegrativo = 1200;
+  }
+
+  // Addizionali
+  const addReg = imponibileIRPEF * regione.add;
+  const addCom = imponibileIRPEF * (parseFloat(addComunale) / 100 || 0);
+
+  // Netto
+  const nettoAnnuo = lordoAnnuo - contribDip - irpefNetta - addReg - addCom + trattIntegrativo;
+  const nettoMensile = nettoAnnuo / 12;
+
+  // Costo azienda
+  const contribAzi = lordoAnnuo * ccnl.contribAzi;
+  const inailCosto = lordoAnnuo * ccnl.inail;
+  const tfr = lordoAnnuo / 13.5;
+  const costoAzienda = lordoAnnuo + contribAzi + inailCosto + tfr;
+
+  return {
+    lordoMensile, lordoAnnuo, mensilita,
+    contribDip, imponibileIRPEF,
+    irpefLorda, detrazioni, irpefNetta, trattIntegrativo,
+    addReg, addCom,
+    nettoAnnuo, nettoMensile,
+    contribAzi, inailCosto, tfr, costoAzienda,
+    costoAziendaMensile: costoAzienda / 12,
+  };
+}
+
+// ==============================================================
+// UTILS
+// ==============================================================
+const fmtEUR = (n) => new Intl.NumberFormat('it-IT', {
+  style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2,
+}).format(n);
+
+const fmtPct = (n) => new Intl.NumberFormat('it-IT', {
+  style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2,
+}).format(n);
+
+// ==============================================================
+// COMPONENT
+// ==============================================================
+function CalcolatoreCCNL() {
+  const [ccnlId, setCcnlId] = useState('commercio_terziario');
+  const [livelloId, setLivelloId] = useState('3');
+  const [regioneId, setRegioneId] = useState('lombardia');
+  const [addComunale, setAddComunale] = useState('0.8');
+
+  const ccnl = CCNL_DB[ccnlId];
+  const livello = ccnl.livelli.find(l => l.id === livelloId) || ccnl.livelli[0];
+  const regione = REGIONI.find(r => r.id === regioneId);
+
+  // Se cambio CCNL, assicuro che il livello esista nel nuovo contratto
+  const handleCcnlChange = (newId) => {
+    setCcnlId(newId);
+    const newCcnl = CCNL_DB[newId];
+    if (!newCcnl.livelli.find(l => l.id === livelloId)) {
+      setLivelloId(newCcnl.livelli[0].id);
+    }
+  };
+
+  const r = useMemo(() => calcola({
+    ccnl, livello, regione, addComunale
+  }), [ccnl, livello, regione, addComunale]);
+
+  return (
+    <>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+        .font-display, .font-body { font-family: 'Montserrat', -apple-system, sans-serif; }
+        .font-num { font-family: 'Montserrat', sans-serif; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+        .tnum { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+        /* Palette brand */
+        .bg-cream { background: #f5f8fc; }             /* page bg */
+        .bg-cream-light { background: #ffffff; }        /* card bg */
+        .bg-ink { background: #0f507b; }                /* brand blue — sostituisce il nero */
+        .bg-moss { background: #e6165c; }               /* magenta — accento */
+        .bg-moss-dark { background: #0a3d5e; }          /* brand blue dark */
+
+        .text-ink { color: #0f1a26; }                   /* primary text */
+        .text-ink-soft { color: #47566a; }              /* secondary text */
+        .text-ink-mute { color: #8a97a6; }              /* muted labels */
+        .text-moss { color: #e6165c; }                  /* magenta inline */
+        .text-moss-dark { color: #0f507b; }             /* brand blue inline */
+
+        .border-ink { border-color: #0f507b; }
+        .border-ink-soft { border-color: #dde4ec; }
+        .border-moss { border-color: #e6165c; }
+
+        .shadow-paper { box-shadow: 0 1px 0 rgba(15,80,123,0.03), 0 4px 24px -8px rgba(15,80,123,0.12); }
+
+        @keyframes fadeUp {
+          from { opacity: 0; transform: translateY(6px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .anim-fadeUp { animation: fadeUp 0.4s ease-out both; }
+
+        /* Focus states con magenta per accessibilità brand */
+        select:focus, input:focus { border-color: #e6165c !important; box-shadow: 0 0 0 3px rgba(230,22,92,0.12); }
+      `}</style>
+
+      <div className="font-body bg-cream min-h-screen text-ink">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-12">
+
+          {/* BRAND BAR — logo Strategica su sfondo bianco */}
+          <div className="mb-8 sm:mb-12 bg-white rounded-sm border border-ink-soft shadow-paper px-6 sm:px-10 py-7 sm:py-9 flex justify-center">
+            <img
+              src={LOGO_STRATEGICA}
+              alt="Strategica — Analisi, Consulenza, AI"
+              className="h-16 sm:h-20 md:h-24 w-auto"
+              style={{display:'block'}}
+            />
+          </div>
+
+          {/* HEADER */}
+          <header className="mb-10 sm:mb-14">
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl leading-[1.02] mb-4" style={{fontWeight: 700, letterSpacing:'-0.03em'}}>
+              Calcolatore <span style={{color:'#e6165c', fontWeight:800}}>CCNL</span>
+              <span className="block text-ink-soft" style={{fontWeight:300}}>lordo · netto · costo azienda</span>
+            </h1>
+            <p className="text-base sm:text-lg text-ink-soft max-w-2xl leading-relaxed" style={{fontWeight:400}}>
+              Seleziona contratto, livello e regione per calcolare in tempo reale la retribuzione netta del dipendente e il costo aziendale complessivo.
+            </p>
+          </header>
+
+          {/* DISCLAIMER */}
+          <div className="mb-8 rounded-sm px-5 py-4 flex gap-3 items-start" style={{background:'#fdf1f5', borderLeft:'3px solid #e6165c'}}>
+            <div className="flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center mt-0.5" style={{background:'#e6165c'}}>
+              <span className="text-[11px] text-white font-bold">i</span>
+            </div>
+            <div className="text-sm text-ink-soft leading-relaxed">
+              <strong className="text-ink font-semibold">Prototipo — dati indicativi.</strong> Minimi tabellari e aliquote sono valori di riferimento a scopo dimostrativo. Nella versione di produzione verranno collegati al database aggiornato del consulente del lavoro (fonte CNEL o provider specializzato).
+            </div>
+          </div>
+
+          <div className="grid lg:grid-cols-[400px_1fr] gap-8">
+
+            {/* FORM */}
+            <aside className="lg:sticky lg:top-6 self-start">
+              <div className="bg-cream-light border border-ink-soft rounded-sm shadow-paper">
+                <div className="px-6 py-5 border-b border-ink-soft" style={{background:'#f5f8fc'}}>
+                  <h2 className="font-display text-sm uppercase tracking-[0.15em]" style={{fontWeight:600, color:'#0f507b'}}>Parametri</h2>
+                </div>
+
+                <div className="p-6 space-y-5">
+                  <Field label="Contratto collettivo">
+                    <select
+                      value={ccnlId}
+                      onChange={(e) => handleCcnlChange(e.target.value)}
+                      className="w-full bg-transparent border border-ink-soft rounded-sm px-3 py-2.5 text-sm focus:border-moss focus:outline-none transition-colors"
+                    >
+                      {Object.entries(CCNL_DB).map(([id, c]) => (
+                        <option key={id} value={id}>{c.nome}</option>
+                      ))}
+                    </select>
+                    <p className="text-xs text-ink-mute mt-1.5 italic">{ccnl.ente} · {ccnl.mensilita} mensilità</p>
+                  </Field>
+
+                  <Field label="Livello / Categoria">
+                    <select
+                      value={livelloId}
+                      onChange={(e) => setLivelloId(e.target.value)}
+                      className="w-full bg-transparent border border-ink-soft rounded-sm px-3 py-2.5 text-sm focus:border-moss focus:outline-none transition-colors"
+                    >
+                      {ccnl.livelli.map(l => (
+                        <option key={l.id} value={l.id}>{l.nome} — {fmtEUR(l.minimo)}/mese</option>
+                      ))}
+                    </select>
+                  </Field>
+
+                  <Field label="Regione (addizionale regionale)">
+                    <select
+                      value={regioneId}
+                      onChange={(e) => setRegioneId(e.target.value)}
+                      className="w-full bg-transparent border border-ink-soft rounded-sm px-3 py-2.5 text-sm focus:border-moss focus:outline-none transition-colors"
+                    >
+                      {REGIONI.map(r => (
+                        <option key={r.id} value={r.id}>{r.nome} · {(r.add * 100).toFixed(2)}%</option>
+                      ))}
+                    </select>
+                  </Field>
+
+                  <Field label="Addizionale comunale (%)">
+                    <input
+                      type="number"
+                      step="0.01"
+                      min="0"
+                      max="3"
+                      value={addComunale}
+                      onChange={(e) => setAddComunale(e.target.value)}
+                      className="w-full bg-transparent border border-ink-soft rounded-sm px-3 py-2.5 text-sm focus:border-moss focus:outline-none transition-colors tnum"
+                    />
+                    <p className="text-xs text-ink-mute mt-1.5 italic">Variabile per comune (tipico 0–0,9%)</p>
+                  </Field>
+                </div>
+              </div>
+
+              {/* Contract summary */}
+              <div className="mt-4 px-6 py-4 bg-cream-light border border-ink-soft rounded-sm">
+                <div className="text-[10px] uppercase tracking-[0.15em] text-ink-mute mb-3 font-semibold">Parametri contrattuali applicati</div>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs tnum">
+                  <div className="text-ink-soft">Contrib. dipendente</div>
+                  <div className="text-right font-semibold">{fmtPct(ccnl.contribDip)}</div>
+                  <div className="text-ink-soft">Contrib. azienda</div>
+                  <div className="text-right font-semibold">{fmtPct(ccnl.contribAzi)}</div>
+                  <div className="text-ink-soft">INAIL (stima)</div>
+                  <div className="text-right font-semibold">{fmtPct(ccnl.inail)}</div>
+                  <div className="text-ink-soft">Mensilità</div>
+                  <div className="text-right font-semibold">{ccnl.mensilita}</div>
+                </div>
+              </div>
+            </aside>
+
+            {/* RESULTS */}
+            <section className="space-y-6">
+
+              {/* Hero stats */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" key={`${ccnlId}-${livelloId}-${regioneId}-${addComunale}`}>
+                <StatCard
+                  label="Costo azienda"
+                  sublabel="annuo complessivo"
+                  value={fmtEUR(r.costoAzienda)}
+                  foot={`${fmtEUR(r.costoAziendaMensile)} / mese`}
+                  variant="dark"
+                  delay={0}
+                />
+                <StatCard
+                  label="Retribuzione lorda"
+                  sublabel="annua"
+                  value={fmtEUR(r.lordoAnnuo)}
+                  foot={`${fmtEUR(r.lordoMensile)} × ${r.mensilita}`}
+                  variant="mid"
+                  delay={80}
+                />
+                <StatCard
+                  label="Stipendio netto"
+                  sublabel="medio mensile"
+                  value={fmtEUR(r.nettoMensile)}
+                  foot={`${fmtEUR(r.nettoAnnuo)} / anno`}
+                  variant="accent"
+                  delay={160}
+                />
+              </div>
+
+              {/* Waterfall breakdown */}
+              <div className="bg-cream-light border border-ink-soft rounded-sm shadow-paper overflow-hidden">
+                <div className="px-6 py-5 border-b border-ink-soft flex items-baseline justify-between flex-wrap gap-2" style={{background:'#f5f8fc'}}>
+                  <h2 className="font-display text-sm uppercase tracking-[0.15em]" style={{fontWeight:600, color:'#0f507b'}}>Dal lordo al netto</h2>
+                  <span className="text-xs text-ink-mute">Calcolo su base annua</span>
+                </div>
+
+                <div className="px-6 py-5 space-y-1">
+                  <Row label="Retribuzione lorda annua" value={fmtEUR(r.lordoAnnuo)} strong />
+                  <Row label="Contributi previdenziali (a carico dipendente)" value={`− ${fmtEUR(r.contribDip)}`} muted />
+                  <Row label="Imponibile fiscale (IRPEF)" value={fmtEUR(r.imponibileIRPEF)} divider />
+                  <Row label="IRPEF lorda (scaglioni 23 / 35 / 43 %)" value={`− ${fmtEUR(r.irpefLorda)}`} muted />
+                  <Row label="Detrazioni da lavoro dipendente" value={`+ ${fmtEUR(r.detrazioni)}`} muted />
+                  <Row label="IRPEF netta dovuta" value={`− ${fmtEUR(r.irpefNetta)}`} />
+                  <Row label={`Addizionale regionale (${regione.nome})`} value={`− ${fmtEUR(r.addReg)}`} muted />
+                  <Row label="Addizionale comunale" value={`− ${fmtEUR(r.addCom)}`} muted />
+                  {r.trattIntegrativo > 0 && (
+                    <Row label="Trattamento integrativo (ex bonus)" value={`+ ${fmtEUR(r.trattIntegrativo)}`} muted />
+                  )}
+                  <Row label="Retribuzione netta annua" value={fmtEUR(r.nettoAnnuo)} total />
+                </div>
+              </div>
+
+              {/* Costo azienda breakdown */}
+              <div className="bg-cream-light border border-ink-soft rounded-sm shadow-paper overflow-hidden">
+                <div className="px-6 py-5 border-b border-ink-soft flex items-baseline justify-between flex-wrap gap-2" style={{background:'#f5f8fc'}}>
+                  <h2 className="font-display text-sm uppercase tracking-[0.15em]" style={{fontWeight:600, color:'#0f507b'}}>Composizione del costo azienda</h2>
+                  <span className="text-xs text-ink-mute">Onnicomprensivo annuo</span>
+                </div>
+
+                <div className="px-6 py-5 space-y-1">
+                  <Row label="Retribuzione lorda" value={fmtEUR(r.lordoAnnuo)} />
+                  <Row label="Contributi previdenziali a carico datore" value={`+ ${fmtEUR(r.contribAzi)}`} muted />
+                  <Row label="Premio INAIL (stima)" value={`+ ${fmtEUR(r.inailCosto)}`} muted />
+                  <Row label="Accantonamento TFR (quota annua)" value={`+ ${fmtEUR(r.tfr)}`} muted />
+                  <Row label="Costo azienda annuo" value={fmtEUR(r.costoAzienda)} total />
+                </div>
+
+                {/* Visual bar */}
+                <div className="px-6 pb-6">
+                  <div className="text-xs text-ink-mute uppercase tracking-wider mb-2">Proporzioni</div>
+                  <div className="h-9 rounded-sm overflow-hidden flex text-[10px] text-white font-semibold">
+                    <div
+                      className="flex items-center justify-center px-2"
+                      style={{width: `${(r.lordoAnnuo/r.costoAzienda)*100}%`, background:'#0a3d5e'}}
+                      title="Lordo"
+                    >
+                      {((r.lordoAnnuo/r.costoAzienda)*100).toFixed(0)}% Lordo
+                    </div>
+                    <div
+                      className="flex items-center justify-center px-2"
+                      style={{width: `${(r.contribAzi/r.costoAzienda)*100}%`, background:'#0f507b'}}
+                      title="Contributi"
+                    >
+                      {((r.contribAzi/r.costoAzienda)*100).toFixed(0)}%
+                    </div>
+                    <div
+                      className="flex items-center justify-center px-1"
+                      style={{width: `${((r.inailCosto+r.tfr)/r.costoAzienda)*100}%`, background:'#e6165c'}}
+                    >
+                      {(((r.inailCosto+r.tfr)/r.costoAzienda)*100).toFixed(0)}%
+                    </div>
+                  </div>
+                  <div className="flex gap-4 mt-3 text-[11px] text-ink-soft flex-wrap">
+                    <LegendDot color="#0a3d5e" label="Lordo dipendente" />
+                    <LegendDot color="#0f507b" label="Contributi datore" />
+                    <LegendDot color="#e6165c" label="INAIL + TFR" />
+                  </div>
+                </div>
+              </div>
+
+              {/* Cuneo */}
+              <div className="rounded-sm px-6 py-6 text-white" style={{background:'linear-gradient(135deg, #0f507b 0%, #0a3d5e 100%)'}}>
+                <div className="flex items-baseline justify-between flex-wrap gap-3">
+                  <div>
+                    <div className="text-[11px] uppercase tracking-[0.2em] opacity-70 mb-2 font-semibold">Cuneo fiscale</div>
+                    <div className="font-display text-4xl sm:text-5xl tnum" style={{fontWeight:700, letterSpacing:'-0.02em'}}>
+                      <span style={{color:'#ff4b85'}}>{(((r.costoAzienda - r.nettoAnnuo) / r.costoAzienda) * 100).toFixed(1)}</span><span className="text-2xl opacity-70">%</span>
+                    </div>
+                  </div>
+                  <div className="text-sm opacity-85 max-w-xs leading-relaxed">
+                    Quota del costo azienda trattenuta tra contributi, imposte e accantonamenti rispetto a quanto percepisce il dipendente.
+                  </div>
+                </div>
+              </div>
+
+              {/* Footnote */}
+              <div className="text-xs text-ink-mute leading-relaxed pt-2 pb-6">
+                <p className="mb-1">
+                  <strong className="text-ink-soft font-semibold">Note tecniche.</strong> Scaglioni IRPEF 2024 (23% fino a €28.000, 35% fino a €50.000, 43% oltre). Detrazioni da lavoro dipendente ex art. 13 TUIR. Trattamento integrativo semplificato (€1.200 per redditi fino a €15.000 con incapienza evitata). Contributi a carico del datore e INAIL sono stime medie per settore — le aliquote reali dipendono da dimensione aziendale, inquadramento, tariffa di rischio e agevolazioni applicabili.
+                </p>
+                <p>Il prototipo non considera: straordinari, premi di risultato, benefit, welfare aziendale, detrazioni per familiari, assegno unico, prorata giorni, massimale contributivo.</p>
+              </div>
+
+            </section>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+// ==============================================================
+// SUBCOMPONENTS
+// ==============================================================
+function Field({ label, children }) {
+  return (
+    <label className="block">
+      <span className="block text-[10px] uppercase tracking-[0.15em] text-ink-soft mb-2 font-semibold">{label}</span>
+      {children}
+    </label>
+  );
+}
+
+function StatCard({ label, sublabel, value, foot, variant, delay = 0 }) {
+  const styles = {
+    dark: 'bg-ink text-white',          // brand blue
+    mid: 'bg-cream-light border border-ink-soft',
+    accent: 'bg-moss text-white',        // magenta
+  };
+  const labelColor = variant === 'mid' ? 'text-ink-mute' : 'opacity-80';
+  const footColor = variant === 'mid' ? 'text-ink-soft' : 'opacity-85';
+
+  return (
+    <div
+      className={`${styles[variant]} rounded-sm p-5 sm:p-6 anim-fadeUp`}
+      style={{animationDelay: `${delay}ms`, color: variant === 'mid' ? '#0f1a26' : '#ffffff'}}
+    >
+      <div className={`text-[10px] uppercase tracking-[0.18em] ${labelColor} mb-1 font-bold`}>{label}</div>
+      <div className={`text-[11px] mb-3 ${labelColor}`} style={{fontWeight:400}}>{sublabel}</div>
+      <div className="font-display leading-none tnum" style={{
+        fontWeight: 700,
+        letterSpacing: '-0.02em',
+        fontSize: 'clamp(1.15rem, 2vw + 0.4rem, 1.7rem)',
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'clip'
+      }}>
+        {value}
+      </div>
+      <div className={`text-xs mt-3 tnum ${footColor}`} style={{fontWeight:500}}>{foot}</div>
+    </div>
+  );
+}
+
+function Row({ label, value, muted, strong, total, divider }) {
+  const base = "flex items-baseline justify-between gap-4 py-2";
+  const cls = total
+    ? `${base} border-t-2 mt-2 pt-3`
+    : divider
+    ? `${base} border-t border-ink-soft pt-3 mt-1`
+    : base;
+  const style = total ? {borderTopColor:'#0f507b'} : {};
+  return (
+    <div className={cls} style={style}>
+      <span className={`text-sm ${muted ? 'text-ink-soft pl-4' : total ? 'font-semibold' : strong ? 'font-semibold' : ''}`}>
+        {label}
+      </span>
+      <span
+        className={`tnum text-sm ${total ? 'font-display text-xl' : strong ? 'font-semibold' : muted ? 'text-ink-soft' : ''}`}
+        style={total ? {fontWeight:700, color:'#e6165c', letterSpacing:'-0.01em'} : {}}
+      >
+        {value}
+      </span>
+    </div>
+  );
+}
+
+function LegendDot({ color, label }) {
+  return (
+    <span className="flex items-center gap-1.5" style={{fontWeight:500}}>
+      <span className="w-2.5 h-2.5 rounded-sm inline-block" style={{background: color}} />
+      {label}
+    </span>
+  );
+}
+
+
+// ========= MOUNT =========
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<CalcolatoreCCNL />);
+  </script>
+</body>
+</html>
